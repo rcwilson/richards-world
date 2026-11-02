@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Richard's World</title>
+    <meta name="description" content="Richard's World — a pixel-planet portfolio." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="preload">
+    <canvas id="world" aria-label="A rotating pixel planet showing each section of the site"></canvas>
+
+    <header class="brand">
+      <button id="home" class="title" type="button" title="Back to the overworld">
+        <span class="title-line">RICHARD'S</span>
+        <span class="title-line title-line--big">WORLD</span>
+      </button>
+      <p class="tagline">Pick a level to explore.</p>
+    </header>
+
+    <nav id="levels" class="levels" aria-label="Sections">
+      <ul></ul>
+    </nav>
+
+    <div id="bubble" class="bubble" aria-hidden="true"></div>
+
+    <aside id="panel" class="panel" aria-hidden="true" aria-labelledby="panel-title">
+      <button class="panel-close" type="button" aria-label="Close">X</button>
+      <div class="panel-body"></div>
+    </aside>
+
+    <footer class="hud">
+      <span>HOVER A LEVEL</span>
+      <span class="hud-dot">&#9670;</span>
+      <span>DRAG TO SPIN</span>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
