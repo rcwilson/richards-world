@@ -358,3 +358,25 @@ button { font: inherit; color: inherit; }
 
 /* no transitions until the first frame (prevents the panel sliding on load) */
 .preload * { transition: none !important; }
+
+/* ---- exit to welcome page ------------------------------------------------- */
+.exit {
+  position: fixed;
+  top: 32px;
+  right: 40px;
+  z-index: 2;
+  padding: 10px 12px;
+  background: rgba(20, 16, 43, 0.72);
+  border: 3px solid var(--paper);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--pixel);
+  font-size: 10px;
+  color: var(--paper);
+  text-decoration: none;
+  transition: transform 0.12s steps(3), opacity 0.2s;
+}
+.exit:hover, .exit:focus-visible { background: var(--red); transform: translate(-2px, -2px); }
+body.panel-open .exit { opacity: 0; pointer-events: none; }
+@media (max-width: 900px) {
+  .exit { top: 20px; right: 20px; font-size: 8px; }
+}

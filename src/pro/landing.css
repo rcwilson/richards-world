@@ -1,0 +1,151 @@
+/* Welcome page: one name, two doors. */
+
+body.landing {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201, 169, 110, 0.07), transparent 60%),
+    var(--bg);
+}
+
+.welcome {
+  min-height: 100vh;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 72px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 64px;
+}
+
+/* ---- intro ---------------------------------------------------------------- */
+.intro { text-align: center; }
+.name {
+  margin: 18px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(48px, 9vw, 104px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.lede {
+  margin: 20px 0 0;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+/* ---- the two paths -------------------------------------------------------- */
+.paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.path {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 320px;
+  padding: 36px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color 0.4s var(--ease), transform 0.4s var(--ease), background 0.4s var(--ease);
+}
+.path::after {
+  /* thin accent rule that draws in on hover */
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+.path:hover, .path:focus-visible {
+  border-color: var(--line-strong);
+  background: #16161a;
+  transform: translateY(-4px);
+}
+.path:hover::after, .path:focus-visible::after { transform: scaleX(1); }
+
+.path-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--text-faint);
+}
+.path-kicker {
+  margin-top: auto;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.path-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.4vw, 52px);
+  line-height: 1.05;
+}
+.path-desc {
+  max-width: 34ch;
+  color: var(--text-muted);
+}
+.path-cta {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.path-cta span { display: inline-block; transition: transform 0.4s var(--ease); }
+.path:hover .path-cta span { transform: translateX(6px); }
+
+/* The Richard's World door hints at what's behind it: pixel type and a
+   faint star field, but it's still dressed for the professional page. */
+.path--world {
+  background:
+    radial-gradient(1px 1px at 18% 24%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 72% 18%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 86% 62%, rgba(255, 241, 184, 0.5), transparent),
+    radial-gradient(1px 1px at 40% 44%, rgba(255, 255, 255, 0.25), transparent),
+    radial-gradient(ellipse 90% 70% at 100% 100%, rgba(75, 47, 122, 0.35), transparent 70%),
+    var(--bg-raised);
+}
+.path--world:hover {
+  background:
+    radial-gradient(1px 1px at 18% 24%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 72% 18%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 86% 62%, rgba(255, 241, 184, 0.75), transparent),
+    radial-gradient(1px 1px at 40% 44%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(ellipse 90% 70% at 100% 100%, rgba(75, 47, 122, 0.55), transparent 70%),
+    #16161a;
+}
+.path-title--pixel {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 1.4;
+  color: #ffd93b;
+  text-shadow: 2px 2px 0 #e8443a;
+  -webkit-font-smoothing: none;
+}
+.path--world::after { background: #ffd93b; }
+
+/* ---- footer --------------------------------------------------------------- */
+.foot {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+@media (max-width: 760px) {
+  .welcome { padding: 56px 16px 32px; gap: 44px; }
+  .paths { grid-template-columns: 1fr; gap: 16px; }
+  .path { min-height: 240px; padding: 28px; }
+}

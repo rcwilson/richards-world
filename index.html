@@ -3,44 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Richard's World</title>
-    <meta name="description" content="Richard's World — a pixel-planet portfolio." />
+    <title>Richard Wilson</title>
+    <meta name="description" content="Richard Wilson: actor and software developer." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&family=Press+Start+2P&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/src/pro/base.css" />
+    <link rel="stylesheet" href="/src/pro/landing.css" />
   </head>
-  <body class="preload">
-    <canvas id="world" aria-label="A rotating pixel planet showing each section of the site"></canvas>
+  <body class="landing">
+    <main class="welcome">
+      <header class="intro">
+        <p class="eyebrow">Welcome</p>
+        <h1 class="name">Richard Wilson</h1>
+        <p class="lede">Actor &amp; software developer. Choose a path.</p>
+      </header>
 
-    <header class="brand">
-      <button id="home" class="title" type="button" title="Back to the overworld">
-        <span class="title-line">RICHARD'S</span>
-        <span class="title-line title-line--big">WORLD</span>
-      </button>
-      <p class="tagline">Pick a level to explore.</p>
-    </header>
+      <nav class="paths" aria-label="Portfolios">
+        <a class="path path--acting" href="/acting/">
+          <span class="path-num">01</span>
+          <span class="path-kicker">Acting</span>
+          <span class="path-title">The Actor</span>
+          <span class="path-desc">Reel, credits, training and representation.</span>
+          <span class="path-cta">Enter <span aria-hidden="true">&rarr;</span></span>
+        </a>
 
-    <nav id="levels" class="levels" aria-label="Sections">
-      <ul></ul>
-    </nav>
+        <a class="path path--world" href="/world/">
+          <span class="path-num">02</span>
+          <span class="path-kicker">Software Development</span>
+          <span class="path-title path-title--pixel">Richard's World</span>
+          <span class="path-desc">Projects, experience and skills, explored on a tiny pixel planet.</span>
+          <span class="path-cta">Press start <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      </nav>
 
-    <div id="bubble" class="bubble" aria-hidden="true"></div>
-
-    <aside id="panel" class="panel" aria-hidden="true" aria-labelledby="panel-title">
-      <button class="panel-close" type="button" aria-label="Close">X</button>
-      <div class="panel-body"></div>
-    </aside>
-
-    <footer class="hud">
-      <span>HOVER A LEVEL</span>
-      <span class="hud-dot">&#9670;</span>
-      <span>DRAG TO SPIN</span>
-    </footer>
-
-    <script type="module" src="/src/main.js"></script>
+      <footer class="foot">
+        <span>&copy; <span id="year">2026</span> Richard Wilson</span>
+      </footer>
+    </main>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
   </body>
 </html>

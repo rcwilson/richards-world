@@ -1,0 +1,56 @@
+# Netlify: one site, three domains.
+#   wilsonrichard.com         -> dist/            (welcome page)
+#   acting.wilsonrichard.com  -> dist/acting/     (acting portfolio)
+#   dev.wilsonrichard.com     -> dist/world/      (Richard's World)
+# Rules are checked top to bottom; the first match wins.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# --- Subdomain roots ----------------------------------------------------
+# Forced, because dist/index.html (the welcome page) would otherwise win.
+[[redirects]]
+  from = "https://acting.wilsonrichard.com/"
+  to = "/acting/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://dev.wilsonrichard.com/"
+  to = "/world/"
+  status = 200
+  force = true
+
+# --- Everything else on a subdomain --------------------------------------
+# NOT forced: files that really exist at the root (/assets/*, /favicon.svg)
+# are served as-is; anything else is looked up inside the section folder.
+[[redirects]]
+  from = "https://acting.wilsonrichard.com/*"
+  to = "/acting/:splat"
+  status = 200
+
+[[redirects]]
+  from = "https://dev.wilsonrichard.com/*"
+  to = "/world/:splat"
+  status = 200
+
+# --- Old paths on the main domain move to the subdomains ------------------
+[[redirects]]
+  from = "https://wilsonrichard.com/acting/*"
+  to = "https://acting.wilsonrichard.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://wilsonrichard.com/world/*"
+  to = "https://dev.wilsonrichard.com/:splat"
+  status = 301
+  force = true
+
+# www is just an alias for the main domain.
+[[redirects]]
+  from = "https://www.wilsonrichard.com/*"
+  to = "https://wilsonrichard.com/:splat"
+  status = 301
+  force = true
