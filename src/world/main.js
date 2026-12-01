@@ -82,10 +82,11 @@ for (const d of planet.decorations) {
   world.add(prop);
 }
 
-// Clouds drift on their own layer so they move relative to the ground.
+// Clouds sit on their own layer inside `world`, so they follow the planet when
+// it is spun, and the layer's extra drift moves them relative to the ground.
 const cloudLayer = new THREE.Group();
 cloudLayer.rotation.z = deg(18);
-root.add(cloudLayer);
+world.add(cloudLayer);
 const clouds = [];
 for (let k = 0; k < 9; k++) {
   const c = buildCloud(rng);
